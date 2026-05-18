@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --ink: #071827;
+    --navy: #0b2945;
+    --steel: #64748b;
+    --line: #dbe3ea;
+    --surface: #f6f8fb;
+    --accent: #0f8f72;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-slate-950 antialiased;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(15, 143, 114, 0.09), transparent 30rem),
+      linear-gradient(180deg, #f8fafc 0%, #eef3f7 46%, #f8fafc 100%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold;
+    letter-spacing: 0;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply container mx-auto px-4 md:px-6;
+  }
+
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-xl border border-white/70 shadow-glass rounded-2xl;
+  }
+
+  .surface-panel {
+    @apply bg-white border border-slate-200/80 shadow-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-dark-blue text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-slate-300 bg-white/70 text-dark-blue px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:border-dark-blue hover:bg-dark-blue hover:text-white hover:shadow-md;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-dark-blue mb-4 text-center;
+  }
+
+  .section-subtitle {
+    @apply text-center text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.22em] text-accent;
+  }
+
+  .card {
+    @apply surface-panel rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/10;
+  }
+}
